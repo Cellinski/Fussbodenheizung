@@ -1,0 +1,302 @@
+esphome:
+  name: fussbodenheizung
+  friendly_name: Fussbodenheizung
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+
+# Enable logging
+logger:
+  level: DEBUG
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "3WhbZrqich5ICA5GBmI5Q0MqqcE49iyuXC/+ApUbRWQ="
+
+ota:
+  - platform: esphome
+    password: "8b507ecc754dc0c7795ad82cd374d2f5"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  power_save_mode: none 
+  output_power: 17dB
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Fussbodenheizung"
+    password: "7YyM9HeCKXoV"
+
+captive_portal:
+    
+# DS18B20 Temperature Sensor
+one_wire:
+  - platform: gpio
+    id: bus_one
+    pin: GPIO4
+
+ 
+# Example configuration entries
+sensor:
+  - platform: dallas_temp
+    name: "ds18b20_0"
+    address: 0xe00000006dda9828
+    unit_of_measurement: "°C"
+    icon: "mdi:thermometer-plus"
+    device_class: "temperature"
+    state_class: "measurement"
+    accuracy_decimals: 2
+    update_interval: 60s
+    filters:
+      #- offset: -0.35
+      - calibrate_linear:
+      #   method: least_squares
+         datapoints:
+          # Map 0.0 (from sensor) to 1.0 (true value)
+          - 20.93 -> 20.8
+          - 24.19 -> 23.9
+          - 44.25 -> 44.3
+          - 46.37 -> 46.2          
+          - 56.56 -> 56.9
+
+  - platform: dallas_temp
+    name: "ds18b20_1"
+    address: 0xb50000006ec63c28
+    unit_of_measurement: "°C"
+    icon: "mdi:thermometer-plus"
+    device_class: "temperature"
+    state_class: "measurement"
+    accuracy_decimals: 2
+    update_interval: 60s
+    filters:
+      #- offset: -0.03
+      - calibrate_linear:
+      #   method: least_squares
+         datapoints:
+          # Map 0.0 (from sensor) to 1.0 (true value)
+          - 20.87 -> 20.8
+          - 24.13 -> 23.9
+          - 43.68 -> 44.3
+          - 56.25 -> 56.9
+
+  - platform: dallas_temp
+    name: "ds18b20_2"
+    address: 0xac00000070370a28
+    unit_of_measurement: "°C"
+    icon: "mdi:thermometer-plus"
+    device_class: "temperature"
+    state_class: "measurement"
+    accuracy_decimals: 2
+    update_interval: 60s
+    filters:
+      #- offset: -0.03
+      - calibrate_linear:
+      #   method: least_squares
+         datapoints:
+          # Map 0.0 (from sensor) to 1.0 (true value)
+          - 44.4375 -> 46.4
+          - 40.6875 -> 40.0
+          - 35.25 -> 35.0
+          - 30.125 -> 30.0
+          - 27.125 -> 27.0
+          - 25.125 -> 25.0
+
+  - platform: dallas_temp
+    name: "ds18b20_3"
+    address: 0xd400000070adfa28
+    unit_of_measurement: "°C"
+    icon: "mdi:thermometer-plus"
+    device_class: "temperature"
+    state_class: "measurement"
+    accuracy_decimals: 2
+    update_interval: 60s
+    filters:
+      #- offset: -0.03
+      - calibrate_linear:
+      #   method: least_squares
+         datapoints:
+          # Map 0.0 (from sensor) to 1.0 (true value)
+          - 45.625 -> 46.4
+          - 40.8125 -> 40.0
+          - 35.625 -> 35.0
+          - 30.0625 -> 30.0
+          - 26.875 -> 27.0
+          - 24.9375 -> 25.0
+
+  - platform: dallas_temp
+    name: "ds18b20_4"
+    address: 0xe70000006df79628
+    unit_of_measurement: "°C"
+    icon: "mdi:thermometer-plus"
+    device_class: "temperature"
+    state_class: "measurement"
+    accuracy_decimals: 2
+    update_interval: 60s
+    filters:
+      #- offset: -0.03
+      - calibrate_linear:
+      #   method: least_squares
+         datapoints:
+          # Map 0.0 (from sensor) to 1.0 (true value)
+          - 44.5625 -> 46.4
+          - 40.375 -> 40.0
+          - 34.8125 -> 35.0
+          - 29.875 -> 30.0
+          - 26.8125 -> 27.0
+          - 24.875 -> 25.0
+
+  - platform: dallas_temp
+    name: "ds18b20_5"
+    address: 0x1f00000070cb9d28
+    unit_of_measurement: "°C"
+    icon: "mdi:thermometer-plus"
+    device_class: "temperature"
+    state_class: "measurement"
+    accuracy_decimals: 2
+    update_interval: 60s
+    filters:
+      #- offset: -0.03
+      - calibrate_linear:
+      #   method: least_squares
+         datapoints:
+          # Map 0.0 (from sensor) to 1.0 (true value)
+          - 22.62 -> 20.8
+          - 24.5 -> 23.9
+          - 49.5 -> 46.4
+          - 44.625 -> 40.0
+          - 38.9375 -> 35.0
+          - 32.5 -> 30.0
+          - 30.0 -> 27.0
+          - 26.6875 -> 25.0
+
+  - platform: dallas_temp
+    name: "ds18b20_6"
+    address: 0xa80000006e0c8b28
+    unit_of_measurement: "°C"
+    icon: "mdi:thermometer-plus"
+    device_class: "temperature"
+    state_class: "measurement"
+    accuracy_decimals: 2
+    update_interval: 60s
+    filters:
+      #- offset: -0.03
+      - calibrate_linear:
+      #   method: least_squares
+         datapoints:
+          # Map 0.0 (from sensor) to 1.0 (true value)
+          - 46.0625 -> 46.4
+          - 41.3125 -> 40.0
+          - 36.0625 -> 35.0
+          - 30.1875 -> 30.0
+          - 27.125 -> 27.0
+          - 25.0 -> 25.0
+
+  - platform: dallas_temp
+    name: "ds18b20_7"
+    address: 0xff0000006ed1f728
+    unit_of_measurement: "°C"
+    icon: "mdi:thermometer-plus"
+    device_class: "temperature"
+    state_class: "measurement"
+    accuracy_decimals: 2
+    update_interval: 60s
+    filters:
+      #- offset: -0.03
+      - calibrate_linear:
+      #   method: least_squares
+         datapoints:
+          # Map 0.0 (from sensor) to 1.0 (true value)
+          - 46.25 -> 46.4
+          - 41.4375 -> 40.0
+          - 35.6875 -> 35.0
+          - 30.375 -> 30.0
+          - 27.25 -> 27.0
+          - 25.1875 -> 25.0
+
+  - platform: dallas_temp
+    name: "ds18b20_8"
+    address: 0x350000007030b028
+    unit_of_measurement: "°C"
+    icon: "mdi:thermometer-plus"
+    device_class: "temperature"
+    state_class: "measurement"
+    accuracy_decimals: 2
+    update_interval: 60s
+    filters:
+      #- offset: -0.03
+      - calibrate_linear:
+      #   method: least_squares
+         datapoints:
+          # Map 0.0 (from sensor) to 1.0 (true value)
+          - 45.625 -> 46.4
+          - 40.4375 -> 40.0
+          - 35.4375 -> 35.0
+          - 30.25 -> 30.0
+          - 27.0625 -> 27.0
+          - 25.0625 -> 25.0
+
+  - platform: dallas_temp
+    name: "ds18b20_9"
+    address: 0x5b0000006ebfdf28
+    unit_of_measurement: "°C"
+    icon: "mdi:thermometer-plus"
+    device_class: "temperature"
+    state_class: "measurement"
+    accuracy_decimals: 2
+    update_interval: 60s
+    filters:
+      #- offset: -0.03
+      - calibrate_linear:
+      #   method: least_squares
+         datapoints:
+          # Map 0.0 (from sensor) to 1.0 (true value)
+          - 45.9375 -> 46.4
+          - 40.9375 -> 40.0
+          - 35.3125 -> 35.0
+          - 30.0625 -> 30.0
+          - 27.0 -> 27.0
+          - 24.875 -> 25.0
+
+  - platform: dallas_temp
+    name: "ds18b20_10"
+    address: 0x1d0000006de42c28
+    unit_of_measurement: "°C"
+    icon: "mdi:thermometer-plus"
+    device_class: "temperature"
+    state_class: "measurement"
+    accuracy_decimals: 2
+    update_interval: 60s
+    filters:
+      #- offset: -0.03
+      - calibrate_linear:
+      #   method: least_squares
+         datapoints:
+          # Map 0.0 (from sensor) to 1.0 (true value)
+          - 44.875 -> 46.4
+          - 39.6875 -> 40.0
+          - 34.75 -> 35.0
+          - 29.8125 -> 30.0
+          - 26.8125 -> 27.0
+          - 24.8125 -> 25.0
+
+  - platform: wifi_signal # Reports the WiFi signal strength/RSSI in dB
+    name: "WiFi Signal dB"
+    id: wifi_signal_db
+    update_interval: 60s
+    entity_category: "diagnostic"
+    device_class: "signal_strength"
+    unit_of_measurement: "dB"
+
+  - platform: copy # Reports the WiFi signal strength in %
+    source_id: wifi_signal_db
+    name: "WiFi Signal pct"
+    id: wifi_signal_pct
+    filters:
+      - lambda: return min(max(2 * (x + 100.0), 0.0), 100.0);
+    unit_of_measurement: "%"
+    entity_category: "diagnostic"
+    device_class: "power_factor"
